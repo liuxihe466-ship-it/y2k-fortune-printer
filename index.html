@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>✦ Today's Fortune ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 背景装饰 -->
+  <div class="bg-decorations" id="bg-decorations"></div>
+
+  <div class="container">
+    <!-- 标题 -->
+    <h1 class="title">
+      <span class="title-star">✦</span>
+      today's fortune
+      <span class="title-star">✦</span>
+    </h1>
+    <p class="subtitle">print your luck</p>
+
+    <!-- 打印机 -->
+    <div class="printer" id="printer">
+      <!-- 打印机顶部 -->
+      <div class="printer-top">
+        <div class="printer-led">
+          <span class="led-text" id="led-text">READY ♡</span>
+        </div>
+      </div>
+
+      <!-- 出纸口 -->
+      <div class="paper-slot">
+        <div class="slot-inner"></div>
+      </div>
+
+      <!-- 小票容器 -->
+      <div class="receipt-wrapper" id="receipt-wrapper">
+        <div class="receipt" id="receipt">
+          <div class="receipt-inner" id="receipt-inner"></div>
+          <div class="receipt-tear"></div>
+        </div>
+      </div>
+
+      <!-- 打印机身体 -->
+      <div class="printer-body">
+        <div class="printer-sticker printer-sticker-1">✦</div>
+        <div class="printer-sticker printer-sticker-2">♡</div>
+        <div class="printer-sticker printer-sticker-3">★</div>
+
+        <!-- 打印按钮 -->
+        <button class="print-btn" id="print-btn">
+          <span class="print-btn-text">PRINT!</span>
+        </button>
+      </div>
+
+      <!-- 打印机底座 -->
+      <div class="printer-base"></div>
+    </div>
+
+    <!-- 底部文字 -->
+    <p class="footer-text">·  ✧  ·  ♡  ·  ✧  ·  ♡  ·</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
