@@ -59,8 +59,7 @@
   }
 
   function getFortuneData() {
-    const seed = dateSeed();
-    const rand = seededRandom(seed);
+    const rand = () => Math.random();
     const fortune = FORTUNES[Math.floor(rand() * FORTUNES.length)];
     const tip = TIPS[Math.floor(rand() * TIPS.length)];
     const luckyNum = Math.floor(rand() * 9) + 1;
@@ -90,10 +89,9 @@
     return signs[0];
   }
 
-  function generateBarcode(seed) {
-    const rand = seededRandom(seed + 999);
+  function generateBarcode() {
     let bars = '';
-    for (let i = 0; i < 28; i++) bars += rand() > 0.5 ? '█' : '│';
+    for (let i = 0; i < 28; i++) bars += Math.random() > 0.5 ? '█' : '│';
     return bars;
   }
 
@@ -142,7 +140,7 @@
       </div>
       <div class="r-footer">
         <div class="r-stars">✦ · ♡ · ✦ · ♡ · ✦</div>
-        <div class="r-barcode">${generateBarcode(dateSeed())}</div>
+        <div class="r-barcode">${generateBarcode()}</div>
         <div class="r-footer-text">have a nice day ♡</div>
       </div>
     `;
