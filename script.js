@@ -1,7 +1,6 @@
-// script.js — Y2K 运势打印机逻辑
+// script.js — Y2K Fortune Printer
 
 (() => {
-  // ===== 运势数据 =====
   const FORTUNES = [
     { icon: '💰', category: '偏财运', desc: '意外收获就在转角处！', detail: '今天可能会收到一笔小惊喜' },
     { icon: '💰', category: '正财运', desc: '财运稳步上升中', detail: '你的努力正在被看见' },
@@ -26,39 +25,26 @@
   ];
 
   const TIPS = [
-    '今天适合穿亮色系出门',
-    '出门前对镜子笑一下',
-    '给喜欢的人发条消息吧',
-    '今天适合吃甜的东西',
-    '下午三点会是灵感高峰',
-    '今天适合整理房间换换气',
-    '听一首新歌会有好心情',
-    '拍张天空的照片存起来',
-    '今天适合早点睡个美容觉',
-    '给自己买一杯喜欢的饮料',
-    '翻翻相册回忆开心的事',
-    '今天适合戴一件银色配饰',
-    '深呼吸三次再开始工作',
-    '今天适合涂一个新的指甲色',
+    '今天适合穿亮色系出门', '出门前对镜子笑一下',
+    '给喜欢的人发条消息吧', '今天适合吃甜的东西',
+    '下午三点会是灵感高峰', '今天适合整理房间换换气',
+    '听一首新歌会有好心情', '拍张天空的照片存起来',
+    '今天适合早点睡个美容觉', '给自己买一杯喜欢的饮料',
+    '翻翻相册回忆开心的事', '今天适合戴一件银色配饰',
+    '深呼吸三次再开始工作', '今天适合涂一个新的指甲色',
     '睡前写下三件今天的小确幸',
   ];
 
   const LUCKY_COLORS = [
-    { name: '薰衣草紫', color: '#B088D0' },
-    { name: '蜜桃粉', color: '#FFB5B5' },
-    { name: '天空蓝', color: '#87CEEB' },
-    { name: '柠檬黄', color: '#FFE066' },
-    { name: '薄荷绿', color: '#98E8C8' },
-    { name: '奶油白', color: '#FFF5E1' },
-    { name: '玫瑰金', color: '#E8B4B4' },
-    { name: '星空靛', color: '#6B6BB0' },
-    { name: '珊瑚橙', color: '#FF8C6B' },
-    { name: '珍珠粉', color: '#F5E6F0' },
+    { name: '薰衣草紫', color: '#B088D0' }, { name: '蜜桃粉', color: '#FFB5B5' },
+    { name: '天空蓝', color: '#87CEEB' }, { name: '柠檬黄', color: '#FFE066' },
+    { name: '薄荷绿', color: '#98E8C8' }, { name: '奶油白', color: '#FFF5E1' },
+    { name: '玫瑰金', color: '#E8B4B4' }, { name: '星空靛', color: '#6B6BB0' },
+    { name: '珊瑚橙', color: '#FF8C6B' }, { name: '珍珠粉', color: '#F5E6F0' },
   ];
 
   const DIRECTIONS = ['东', '南', '西', '北', '东南', '东北', '西南', '西北'];
 
-  // ===== 日期 seed 随机 =====
   function dateSeed() {
     const d = new Date();
     return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
@@ -75,75 +61,55 @@
   function getFortuneData() {
     const seed = dateSeed();
     const rand = seededRandom(seed);
-
     const fortune = FORTUNES[Math.floor(rand() * FORTUNES.length)];
     const tip = TIPS[Math.floor(rand() * TIPS.length)];
     const luckyNum = Math.floor(rand() * 9) + 1;
     const luckyColor = LUCKY_COLORS[Math.floor(rand() * LUCKY_COLORS.length)];
     const direction = DIRECTIONS[Math.floor(rand() * DIRECTIONS.length)];
-
     const now = new Date();
     const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
     const weekday = weekdays[now.getDay()];
-
-    // 星座月
     const zodiac = getZodiac(now.getMonth() + 1, now.getDate());
-
     return { fortune, tip, luckyNum, luckyColor, direction, dateStr, weekday, zodiac };
   }
 
   function getZodiac(month, day) {
     const signs = [
-      { name: '摩羯座', icon: '♑', end: [1, 19] },
-      { name: '水瓶座', icon: '♒', end: [2, 18] },
-      { name: '双鱼座', icon: '♓', end: [3, 20] },
-      { name: '白羊座', icon: '♈', end: [4, 19] },
-      { name: '金牛座', icon: '♉', end: [5, 20] },
-      { name: '双子座', icon: '♊', end: [6, 21] },
-      { name: '巨蟹座', icon: '♋', end: [7, 22] },
-      { name: '狮子座', icon: '♌', end: [8, 22] },
-      { name: '处女座', icon: '♍', end: [9, 22] },
-      { name: '天秤座', icon: '♎', end: [10, 23] },
-      { name: '天蝎座', icon: '♏', end: [11, 22] },
-      { name: '射手座', icon: '♐', end: [12, 21] },
-      { name: '摩羯座', icon: '♑', end: [12, 31] },
+      { name: '摩羯座', icon: '♑', end: [1,19] }, { name: '水瓶座', icon: '♒', end: [2,18] },
+      { name: '双鱼座', icon: '♓', end: [3,20] }, { name: '白羊座', icon: '♈', end: [4,19] },
+      { name: '金牛座', icon: '♉', end: [5,20] }, { name: '双子座', icon: '♊', end: [6,21] },
+      { name: '巨蟹座', icon: '♋', end: [7,22] }, { name: '狮子座', icon: '♌', end: [8,22] },
+      { name: '处女座', icon: '♍', end: [9,22] }, { name: '天秤座', icon: '♎', end: [10,23] },
+      { name: '天蝎座', icon: '♏', end: [11,22] }, { name: '射手座', icon: '♐', end: [12,21] },
+      { name: '摩羯座', icon: '♑', end: [12,31] },
     ];
     for (const s of signs) {
-      if (month < s.end[0] || (month === s.end[0] && day <= s.end[1])) {
-        return s;
-      }
+      if (month < s.end[0] || (month === s.end[0] && day <= s.end[1])) return s;
     }
     return signs[0];
   }
 
-  // ===== 生成条形码 =====
   function generateBarcode(seed) {
     const rand = seededRandom(seed + 999);
     let bars = '';
-    for (let i = 0; i < 30; i++) {
-      const w = rand() > 0.5 ? '█' : '│';
-      bars += w;
-    }
+    for (let i = 0; i < 28; i++) bars += rand() > 0.5 ? '█' : '│';
     return bars;
   }
 
-  // ===== 渲染小票内容 =====
   function renderReceipt(data) {
     return `
       <div class="r-header">
-        <div class="r-title">✦ TODAY'S FORTUNE ✦</div>
-        <div class="r-divider">- - - - - - - - - - - - - -</div>
+        <div class="r-title">TODAY'S FORTUNE</div>
+        <div class="r-subtitle">RECEIPT</div>
       </div>
-
+      <hr class="r-divider">
       <div class="r-date-section">
         <div class="r-date">${data.dateStr}</div>
         <div class="r-weekday">${data.weekday}</div>
         <div class="r-zodiac">${data.zodiac.icon} ${data.zodiac.name}月</div>
       </div>
-
-      <div class="r-divider-thick">═══════════════════</div>
-
+      <hr class="r-divider">
       <div class="r-fortune-section">
         <div class="r-fortune-label">★ 今日运势 ★</div>
         <div class="r-fortune-icon">${data.fortune.icon}</div>
@@ -151,16 +117,12 @@
         <div class="r-fortune-desc">${data.fortune.desc}</div>
         <div class="r-fortune-detail">${data.fortune.detail}</div>
       </div>
-
-      <div class="r-divider">- - - - - - - - - - - - - -</div>
-
+      <hr class="r-divider">
       <div class="r-tip-section">
         <div class="r-tip-label">♡ 小贴士</div>
         <div class="r-tip-text">「${data.tip}」</div>
       </div>
-
-      <div class="r-divider">- - - - - - - - - - - - - -</div>
-
+      <hr class="r-divider">
       <div class="r-lucky-section">
         <div class="r-lucky-row">
           <span class="r-lucky-label">幸运数字</span>
@@ -178,7 +140,6 @@
           <span class="r-lucky-value">${data.direction}</span>
         </div>
       </div>
-
       <div class="r-footer">
         <div class="r-stars">✦ · ♡ · ✦ · ♡ · ✦</div>
         <div class="r-barcode">${generateBarcode(dateSeed())}</div>
@@ -187,29 +148,33 @@
     `;
   }
 
-  // ===== 背景装饰 =====
-  function createDecorations() {
-    const container = document.getElementById('stickers');
-    const items = [
-      '✦', '★', '♡', '✧', '⋆',
-      '🦋', '💿', '🌸', '⭐', '💫',
-      '✨', '🫧', '🌈', '☁️',
+  // ===== 3D彩色星星 =====
+  function createStars() {
+    const layer = document.getElementById('stars-layer');
+    const starTypes = [
+      { char: '★', colors: ['#FF6B6B','#FF9F43','#FFDD57','#48C9B0','#5DADE2','#AF7AC5','#FF7EB3'] },
+      { char: '✦', colors: ['#FF6B6B','#FFDD57','#5DADE2','#AF7AC5','#FF7EB3','#48C9B0'] },
+      { char: '⭐', colors: [] },
+      { char: '✧', colors: ['#FFD700','#FF9F43','#5DADE2','#AF7AC5'] },
     ];
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 22; i++) {
       const el = document.createElement('span');
-      el.className = 'y2k-sticker';
-      el.textContent = items[Math.floor(Math.random() * items.length)];
+      el.className = 'y2k-star';
+      const st = starTypes[Math.floor(Math.random() * starTypes.length)];
+      el.textContent = st.char;
+      if (st.colors.length > 0) {
+        el.style.color = st.colors[Math.floor(Math.random() * st.colors.length)];
+      }
       el.style.left = Math.random() * 100 + '%';
-      el.style.top = Math.random() * 85 + '%';
-      el.style.animationDelay = Math.random() * 5 + 's';
-      el.style.animationDuration = (4 + Math.random() * 4) + 's';
-      el.style.fontSize = (14 + Math.random() * 18) + 'px';
-      el.style.opacity = 0.4 + Math.random() * 0.4;
-      container.appendChild(el);
+      el.style.top = Math.random() * 75 + '%';
+      el.style.fontSize = (14 + Math.random() * 20) + 'px';
+      el.style.animationDelay = (Math.random() * 4) + 's';
+      el.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+      layer.appendChild(el);
     }
   }
 
-  // ===== 打印动画 =====
+  // ===== 打印逻辑 =====
   let isPrinting = false;
 
   function startPrint() {
@@ -217,51 +182,45 @@
     isPrinting = true;
 
     const printer = document.getElementById('printer');
-    const led = document.getElementById('led-text');
-    const btn = document.getElementById('print-btn');
-    const wrapper = document.getElementById('receipt-wrapper');
-    const inner = document.getElementById('receipt-inner');
+    const lcd = document.getElementById('lcd-text');
+    const hint = document.getElementById('tap-hint');
+    const area = document.getElementById('receipt-area');
+    const content = document.getElementById('receipt-content');
 
-    // 如果之前有小票，先收回
-    wrapper.classList.remove('printed');
-    inner.innerHTML = '';
+    // 收回旧票
+    area.classList.remove('printed');
+    content.classList.remove('visible');
+    content.innerHTML = '';
+    hint.classList.add('hidden');
 
-    // 按钮禁用
-    btn.disabled = true;
-    btn.classList.add('pressing');
-
-    // 阶段1: 打印中 - 震动 + LCD 闪烁
-    setTimeout(() => btn.classList.remove('pressing'), 200);
+    // 阶段1: 震动 + LCD闪烁
     printer.classList.add('printing');
-    led.textContent = 'PRINTING...';
-    led.classList.add('blink');
+    lcd.textContent = 'PRINTING...';
+    lcd.classList.add('blink');
 
-    // 阶段2: 生成内容 + 出票
+    // 阶段2: 出票
     setTimeout(() => {
       const data = getFortuneData();
-      inner.innerHTML = renderReceipt(data);
+      content.innerHTML = renderReceipt(data);
 
-      // 停止震动
       printer.classList.remove('printing');
-      led.textContent = '{ DONE! }';
-      led.classList.remove('blink');
+      lcd.textContent = '{ DONE! }';
+      lcd.classList.remove('blink');
 
-      // 小票滑出
-      wrapper.classList.add('printed');
+      area.classList.add('printed');
 
       // 阶段3: 内容淡入
       setTimeout(() => {
-        inner.classList.add('visible');
-        btn.disabled = false;
+        content.classList.add('visible');
         isPrinting = false;
-        led.textContent = '{ FORTUNE }';
+        setTimeout(() => { lcd.textContent = '{ FORTUNE }'; }, 2000);
       }, 1800);
     }, 1500);
   }
 
   // ===== 初始化 =====
   document.addEventListener('DOMContentLoaded', () => {
-    createDecorations();
-    document.getElementById('print-btn').addEventListener('click', startPrint);
+    createStars();
+    document.getElementById('printer').addEventListener('click', startPrint);
   });
 })();

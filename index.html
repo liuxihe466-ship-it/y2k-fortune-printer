@@ -6,84 +6,75 @@
   <title>✦ Today's Fortune ✦</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 背景层 -->
+  <!-- 蓝天背景 -->
   <div class="bg-sky"></div>
+
+  <!-- 白云 -->
   <div class="bg-clouds">
     <div class="cloud cloud-1"></div>
     <div class="cloud cloud-2"></div>
     <div class="cloud cloud-3"></div>
     <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
   </div>
+
+  <!-- 散落的3D彩色星星 -->
+  <div class="stars-layer" id="stars-layer"></div>
+
+  <!-- 草地 -->
   <div class="bg-grass"></div>
+  <div class="bg-grass-overlay"></div>
 
-  <!-- 飘浮贴纸装饰 -->
-  <div class="stickers" id="stickers"></div>
-
+  <!-- 主容器 -->
   <div class="container">
-    <!-- 打印机整体 -->
-    <div class="printer-wrap">
-      <!-- 周围散落的Y2K贴纸 -->
-      <div class="deco deco-star-1">✦</div>
-      <div class="deco deco-star-2">★</div>
-      <div class="deco deco-star-3">✧</div>
-      <div class="deco deco-heart">♡</div>
-      <div class="deco deco-butterfly">🦋</div>
-      <div class="deco deco-sparkle">✨</div>
-      <div class="deco deco-disc">💿</div>
-      <div class="deco deco-flower">🌸</div>
+    <div class="printer-scene">
 
       <!-- 打印机 -->
       <div class="printer" id="printer">
-        <!-- 顶部圆角盖 -->
-        <div class="printer-top-cap"></div>
+        <!-- 顶部边缘 -->
+        <div class="p-top-edge"></div>
 
-        <!-- 打印机头部 - LCD屏幕区域 -->
-        <div class="printer-head">
-          <div class="lcd-frame">
-            <div class="lcd-screen">
-              <span class="lcd-text" id="led-text">{ FORTUNE }</span>
+        <!-- 头部：LCD 屏幕 -->
+        <div class="p-head">
+          <div class="lcd-outer">
+            <div class="lcd-inner">
+              <span class="lcd-text" id="lcd-text">{ FORTUNE }</span>
             </div>
           </div>
-          <div class="printer-brand">FORTUNE·2K</div>
+          <div class="p-brand">FORTUNE·2K</div>
         </div>
 
-        <!-- 出纸口 -->
-        <div class="paper-slot-area">
-          <div class="paper-slot">
-            <div class="slot-shadow"></div>
-          </div>
+        <!-- 中部：贴纸装饰区 -->
+        <div class="p-middle">
+          <div class="p-sticker s-pink" style="left:8px; top:8px; transform:rotate(-8deg);">COOL GIRL<br>FORTUNE</div>
+          <div class="p-sticker s-stamp" style="left:50%; top:50%; transform:translate(-50%,-50%) rotate(5deg);">lucky ★<br>girl</div>
+          <div class="p-sticker s-blue" style="right:8px; top:12px; transform:rotate(6deg);">i'm literally<br>just a girl ♡</div>
         </div>
 
-        <!-- 小票 -->
-        <div class="receipt-wrapper" id="receipt-wrapper">
-          <div class="receipt" id="receipt">
-            <div class="receipt-inner" id="receipt-inner"></div>
-            <div class="receipt-tear"></div>
-          </div>
+        <!-- 底部：出纸口 -->
+        <div class="p-bottom">
+          <div class="p-slot"></div>
         </div>
 
-        <!-- 打印机身体 -->
-        <div class="printer-body">
-          <!-- 表面贴纸 -->
-          <div class="body-sticker body-sticker-1">lucky girl ★</div>
-          <div class="body-sticker body-sticker-2">✦</div>
-
-          <!-- 打印按钮 -->
-          <button class="print-btn" id="print-btn">
-            <span class="print-btn-inner">PRINT !</span>
-          </button>
-        </div>
-
-        <!-- 底部 -->
-        <div class="printer-bottom"></div>
+        <!-- 底部奶油色边 -->
+        <div class="p-base-edge"></div>
       </div>
 
-      <!-- 打印机阴影 -->
-      <div class="printer-shadow"></div>
+      <!-- 点击提示 -->
+      <div class="tap-hint" id="tap-hint">tap to print ✦</div>
+
+      <!-- 小票 -->
+      <div class="receipt-area" id="receipt-area">
+        <div class="receipt">
+          <div class="receipt-content" id="receipt-content"></div>
+          <div class="receipt-tear"></div>
+        </div>
+      </div>
+
     </div>
   </div>
 
