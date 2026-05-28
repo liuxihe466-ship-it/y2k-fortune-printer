@@ -189,17 +189,22 @@
 
   // ===== 背景装饰 =====
   function createDecorations() {
-    const container = document.getElementById('bg-decorations');
-    const symbols = ['✦', '★', '♡', '·', '✧', '⋆', '∗'];
-    for (let i = 0; i < 25; i++) {
+    const container = document.getElementById('stickers');
+    const items = [
+      '✦', '★', '♡', '✧', '⋆',
+      '🦋', '💿', '🌸', '⭐', '💫',
+      '✨', '🫧', '🌈', '☁️',
+    ];
+    for (let i = 0; i < 18; i++) {
       const el = document.createElement('span');
-      el.className = 'bg-star';
-      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.className = 'y2k-sticker';
+      el.textContent = items[Math.floor(Math.random() * items.length)];
       el.style.left = Math.random() * 100 + '%';
-      el.style.top = Math.random() * 100 + '%';
-      el.style.animationDelay = Math.random() * 4 + 's';
-      el.style.animationDuration = (3 + Math.random() * 3) + 's';
-      el.style.fontSize = (10 + Math.random() * 14) + 'px';
+      el.style.top = Math.random() * 85 + '%';
+      el.style.animationDelay = Math.random() * 5 + 's';
+      el.style.animationDuration = (4 + Math.random() * 4) + 's';
+      el.style.fontSize = (14 + Math.random() * 18) + 'px';
+      el.style.opacity = 0.4 + Math.random() * 0.4;
       container.appendChild(el);
     }
   }
@@ -225,7 +230,7 @@
     btn.disabled = true;
     btn.classList.add('pressing');
 
-    // 阶段1: 打印中 - 震动 + LED 闪烁
+    // 阶段1: 打印中 - 震动 + LCD 闪烁
     setTimeout(() => btn.classList.remove('pressing'), 200);
     printer.classList.add('printing');
     led.textContent = 'PRINTING...';
@@ -238,7 +243,7 @@
 
       // 停止震动
       printer.classList.remove('printing');
-      led.textContent = 'DONE! ♡';
+      led.textContent = '{ DONE! }';
       led.classList.remove('blink');
 
       // 小票滑出
@@ -249,7 +254,7 @@
         inner.classList.add('visible');
         btn.disabled = false;
         isPrinting = false;
-        led.textContent = 'READY ♡';
+        led.textContent = '{ FORTUNE }';
       }, 1800);
     }, 1500);
   }

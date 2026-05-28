@@ -13,165 +13,327 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #E8D5F5 0%, #D8E4F8 40%, #D0E8FF 70%, #E0D5F5 100%);
   overflow-x: hidden;
   position: relative;
 }
 
-/* ===== 背景装饰 ===== */
-.bg-decorations {
+/* ===== 背景：蓝天 + 白云 + 草地 ===== */
+.bg-sky {
   position: fixed;
   inset: 0;
-  pointer-events: none;
+  background: linear-gradient(180deg,
+    #5BADF5 0%,
+    #7DC4F8 30%,
+    #A8D8F8 55%,
+    #C8E8FF 75%,
+    #E0F0FF 100%
+  );
   z-index: 0;
+}
+
+.bg-clouds {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
   overflow: hidden;
 }
 
-.bg-star {
+.cloud {
   position: absolute;
-  color: rgba(200, 180, 230, 0.5);
-  animation: float-star 4s ease-in-out infinite alternate;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  filter: blur(1px);
 }
 
-@keyframes float-star {
-  0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
-  50% { opacity: 0.8; }
-  100% { transform: translateY(-20px) rotate(180deg); opacity: 0.3; }
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 120px; height: 40px; top: 8%; left: 10%;
+  animation: drift 25s linear infinite;
+}
+.cloud-1::before { width: 50px; height: 50px; top: -20px; left: 20px; }
+.cloud-1::after { width: 60px; height: 45px; top: -15px; left: 50px; }
+
+.cloud-2 {
+  width: 150px; height: 45px; top: 15%; right: 5%;
+  animation: drift 30s linear infinite reverse;
+}
+.cloud-2::before { width: 60px; height: 55px; top: -25px; left: 25px; }
+.cloud-2::after { width: 70px; height: 50px; top: -18px; left: 65px; }
+
+.cloud-3 {
+  width: 100px; height: 35px; top: 25%; left: 50%;
+  animation: drift 22s linear infinite;
+}
+.cloud-3::before { width: 45px; height: 40px; top: -18px; left: 15px; }
+.cloud-3::after { width: 50px; height: 38px; top: -12px; left: 45px; }
+
+.cloud-4 {
+  width: 130px; height: 38px; top: 5%; left: 60%;
+  animation: drift 28s linear infinite reverse;
+}
+.cloud-4::before { width: 55px; height: 48px; top: -22px; left: 20px; }
+.cloud-4::after { width: 65px; height: 42px; top: -16px; left: 55px; }
+
+@keyframes drift {
+  0% { transform: translateX(-100px); }
+  100% { transform: translateX(100vw); }
+}
+
+.bg-grass {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 18vh;
+  background: linear-gradient(180deg, #6DBF5C 0%, #5AAF4A 40%, #4A9F3A 100%);
+  z-index: 1;
+  border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+}
+
+.bg-grass::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 0;
+  right: 0;
+  height: 15px;
+  background: linear-gradient(180deg, transparent, rgba(106, 191, 92, 0.5));
+  filter: blur(3px);
+}
+
+/* ===== 飘浮Y2K贴纸 ===== */
+.stickers {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.y2k-sticker {
+  position: absolute;
+  font-size: 20px;
+  filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.15));
+  animation: float-sticker 5s ease-in-out infinite alternate;
+}
+
+@keyframes float-sticker {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-15px) rotate(8deg); }
 }
 
 /* ===== 容器 ===== */
 .container {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   text-align: center;
-  padding: 40px 20px;
+  padding: 20px;
   max-width: 420px;
   width: 100%;
 }
 
-/* ===== 标题 ===== */
-.title {
-  font-family: 'Pacifico', cursive;
-  font-size: 28px;
-  background: linear-gradient(135deg, #C0A0E0, #FF9ED0, #A0C0FF, #C0A0E0);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: chrome-shift 4s ease-in-out infinite;
-  margin-bottom: 4px;
-  letter-spacing: 1px;
-}
-
-.title-star {
-  display: inline-block;
-  animation: spin-star 3s linear infinite;
-}
-
-@keyframes chrome-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-@keyframes spin-star {
-  0% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.2); }
-  100% { transform: rotate(360deg) scale(1); }
-}
-
-.subtitle {
-  font-size: 12px;
-  color: #B0A0C8;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 30px;
-}
-
-/* ===== 打印机 ===== */
-.printer {
+/* ===== 打印机外围 ===== */
+.printer-wrap {
   position: relative;
   display: inline-block;
+}
+
+/* 散落的Y2K装饰 */
+.deco {
+  position: absolute;
+  z-index: 5;
+  filter: drop-shadow(1px 2px 4px rgba(0, 0, 0, 0.2));
+  animation: float-deco 4s ease-in-out infinite alternate;
+}
+
+.deco-star-1 {
+  top: -20px; left: -35px;
+  font-size: 28px;
+  color: #FF6B9D;
+  animation-delay: 0s;
+  text-shadow: 0 0 8px rgba(255, 107, 157, 0.5);
+}
+.deco-star-2 {
+  top: 10px; right: -30px;
+  font-size: 22px;
+  color: #6BB5FF;
+  animation-delay: 0.5s;
+  text-shadow: 0 0 8px rgba(107, 181, 255, 0.5);
+}
+.deco-star-3 {
+  bottom: 80px; left: -25px;
+  font-size: 18px;
+  color: #FFD700;
+  animation-delay: 1s;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+.deco-heart {
+  top: 60px; left: -40px;
+  font-size: 20px;
+  color: #FF9ED0;
+  animation-delay: 1.5s;
+}
+.deco-butterfly {
+  top: -10px; right: -40px;
+  font-size: 24px;
+  animation-delay: 0.8s;
+  transform: scaleX(-1);
+}
+.deco-sparkle {
+  bottom: 120px; right: -30px;
+  font-size: 20px;
+  animation-delay: 2s;
+}
+.deco-disc {
+  bottom: 50px; right: -35px;
+  font-size: 22px;
+  animation-delay: 0.3s;
+}
+.deco-flower {
+  top: 100px; left: -35px;
+  font-size: 18px;
+  animation-delay: 1.2s;
+}
+
+@keyframes float-deco {
+  0% { transform: translateY(0) rotate(-5deg); }
+  100% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* ===== 打印机主体 ===== */
+.printer {
+  position: relative;
+  width: 280px;
   margin: 0 auto;
 }
 
 .printer.printing {
-  animation: shake 0.1s linear infinite;
+  animation: shake 0.08s linear infinite;
 }
 
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-2px); }
-  75% { transform: translateX(2px); }
+  25% { transform: translateX(-2px) rotate(-0.5deg); }
+  75% { transform: translateX(2px) rotate(0.5deg); }
 }
 
-/* 打印机顶部 */
-.printer-top {
-  background: linear-gradient(180deg, #F0EEF5 0%, #E0DEE8 100%);
-  border: 2px solid #C8C4D4;
+/* 顶部圆角盖 */
+.printer-top-cap {
+  height: 12px;
+  background: linear-gradient(180deg, #D8D8E0, #C8C8D4);
+  border-radius: 14px 14px 0 0;
+  border: 2px solid #B0B0C0;
   border-bottom: none;
-  border-radius: 16px 16px 0 0;
-  padding: 16px 20px 12px;
-  width: 260px;
-  margin: 0 auto;
-  position: relative;
-  box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.8),
-    0 -2px 6px rgba(0, 0, 0, 0.05);
+  box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.6);
 }
 
-/* LED 屏幕 */
-.printer-led {
-  background: #1A1A2E;
-  border: 2px solid #333350;
-  border-radius: 6px;
-  padding: 8px 16px;
+/* 打印机头部 */
+.printer-head {
+  background: linear-gradient(180deg, #C8C8D4 0%, #D4D4DE 20%, #CCCCDA 80%, #C0C0D0 100%);
+  border-left: 2px solid #B0B0C0;
+  border-right: 2px solid #B0B0C0;
+  padding: 14px 18px 10px;
+  position: relative;
+  /* 金属拉丝纹理 */
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.03) 2px, rgba(255, 255, 255, 0.03) 4px);
   box-shadow:
-    inset 0 1px 4px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* LCD 屏幕 */
+.lcd-frame {
+  background: #2A2A2A;
+  border: 3px solid #444;
+  border-radius: 4px;
+  padding: 3px;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.8),
     0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-.led-text {
-  font-family: 'Inter', monospace;
-  font-size: 11px;
-  font-weight: 800;
-  color: #80FFB0;
-  letter-spacing: 2px;
-  text-shadow: 0 0 8px rgba(128, 255, 176, 0.6);
-}
-
-.led-text.blink {
-  animation: led-blink 0.5s step-end infinite;
-}
-
-@keyframes led-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
-
-/* 出纸口 */
-.paper-slot {
-  width: 260px;
-  margin: 0 auto;
-  background: linear-gradient(180deg, #E0DEE8, #D8D4E0);
-  border-left: 2px solid #C8C4D4;
-  border-right: 2px solid #C8C4D4;
-  padding: 0 20px;
-  position: relative;
-  z-index: 3;
-}
-
-.slot-inner {
-  height: 8px;
-  background: #2A2A3E;
+.lcd-screen {
+  background: #3A5A2A;
   border-radius: 2px;
+  padding: 8px 12px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.lcd-text {
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8BCA6A;
+  letter-spacing: 2px;
+  text-shadow: 0 0 6px rgba(139, 202, 106, 0.5);
+}
+
+.lcd-text.blink {
+  animation: lcd-blink 0.4s step-end infinite;
+}
+
+@keyframes lcd-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* 品牌标 */
+.printer-brand {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  color: #8A8A9A;
+  letter-spacing: 3px;
+  text-align: right;
+  margin-top: 6px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ===== 出纸口 ===== */
+.paper-slot-area {
+  background: linear-gradient(180deg, #C0C0D0, #B8B8CA);
+  border-left: 2px solid #B0B0C0;
+  border-right: 2px solid #B0B0C0;
+  padding: 6px 16px;
+}
+
+.paper-slot {
+  height: 10px;
+  background: #1A1A28;
+  border-radius: 3px;
+  position: relative;
   box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.6),
+    inset 0 3px 6px rgba(0, 0, 0, 0.7),
     0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
-/* 小票 */
+.slot-shadow {
+  position: absolute;
+  bottom: -3px;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+/* ===== 小票 ===== */
 .receipt-wrapper {
-  width: 200px;
+  width: 210px;
   margin: 0 auto;
   max-height: 0;
   overflow: hidden;
@@ -181,20 +343,19 @@ body {
 }
 
 .receipt-wrapper.printed {
-  max-height: 600px;
+  max-height: 650px;
 }
 
 .receipt {
-  background: #FFF8EE;
-  border-left: 1px solid #E0D8CC;
-  border-right: 1px solid #E0D8CC;
-  padding: 0;
+  background: #FFFEF8;
+  border-left: 1px dashed #DDD8CC;
+  border-right: 1px dashed #DDD8CC;
   position: relative;
-  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .receipt-inner {
-  padding: 16px 14px;
+  padding: 18px 16px;
   opacity: 0;
   transition: opacity 0.8s ease 0.5s;
 }
@@ -203,10 +364,10 @@ body {
   opacity: 1;
 }
 
-/* 小票锯齿撕边 */
+/* 锯齿撕边 */
 .receipt-tear {
   width: 100%;
-  height: 12px;
+  height: 14px;
   position: relative;
   overflow: hidden;
 }
@@ -215,97 +376,105 @@ body {
   content: '';
   position: absolute;
   top: 0;
-  left: -6px;
-  right: -6px;
-  height: 12px;
-  background: linear-gradient(135deg, #FFF8EE 33.33%, transparent 33.33%) 0 0,
-              linear-gradient(225deg, #FFF8EE 33.33%, transparent 33.33%) 0 0;
-  background-size: 12px 12px;
+  left: -8px;
+  right: -8px;
+  height: 14px;
+  background:
+    linear-gradient(135deg, #FFFEF8 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, #FFFEF8 33.33%, transparent 33.33%) 0 0;
+  background-size: 14px 14px;
   background-repeat: repeat-x;
 }
 
-/* 小票内容样式 */
+/* ===== 小票内容 ===== */
 .r-header { text-align: center; margin-bottom: 8px; }
 .r-title {
-  font-size: 11px;
-  font-weight: 800;
-  color: #5A4A6A;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #333;
   letter-spacing: 1px;
 }
 
 .r-divider {
   text-align: center;
-  color: #C8C0B8;
-  font-size: 8px;
-  letter-spacing: 1px;
-  margin: 6px 0;
+  color: #CCCCBB;
+  font-size: 7px;
+  letter-spacing: 2px;
+  margin: 8px 0;
+  font-family: 'Courier Prime', monospace;
 }
 
 .r-divider-thick {
   text-align: center;
-  color: #D0C8C0;
-  font-size: 8px;
-  letter-spacing: 0;
-  margin: 8px 0;
+  color: #BBB;
+  font-size: 7px;
+  margin: 10px 0;
+  border-top: 1px solid #DDD;
+  border-bottom: 1px solid #DDD;
+  padding: 2px 0;
+  font-family: 'Courier Prime', monospace;
 }
 
 .r-date-section { text-align: center; margin: 8px 0; }
 .r-date {
-  font-size: 14px;
-  font-weight: 800;
-  color: #4A3A5A;
-  letter-spacing: 2px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 3px;
 }
 .r-weekday {
-  font-size: 9px;
-  color: #8A7A9A;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: #777;
   letter-spacing: 2px;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 .r-zodiac {
   font-size: 10px;
-  color: #A090B0;
+  color: #999;
   margin-top: 4px;
 }
 
-.r-fortune-section { text-align: center; margin: 10px 0; }
+.r-fortune-section { text-align: center; margin: 12px 0; }
 .r-fortune-label {
+  font-family: 'Courier Prime', monospace;
   font-size: 10px;
-  color: #8A7A9A;
-  letter-spacing: 2px;
+  color: #888;
+  letter-spacing: 3px;
   margin-bottom: 8px;
 }
-.r-fortune-icon {
-  font-size: 32px;
-  margin: 6px 0;
-}
+.r-fortune-icon { font-size: 34px; margin: 8px 0; }
 .r-fortune-category {
   font-size: 16px;
-  font-weight: 800;
-  color: #4A3A5A;
-  margin: 4px 0;
+  font-weight: 900;
+  color: #333;
+  margin: 6px 0;
 }
 .r-fortune-desc {
   font-size: 12px;
-  color: #6A5A7A;
+  color: #555;
   margin: 4px 0;
+  line-height: 1.5;
 }
 .r-fortune-detail {
   font-size: 10px;
-  color: #A090B0;
+  color: #999;
   margin-top: 4px;
+  line-height: 1.5;
 }
 
-.r-tip-section { margin: 6px 0; }
+.r-tip-section { margin: 8px 0; text-align: center; }
 .r-tip-label {
   font-size: 9px;
-  color: #B0A0C0;
+  color: #AAA;
   letter-spacing: 1px;
   margin-bottom: 4px;
 }
 .r-tip-text {
   font-size: 11px;
-  color: #6A5A7A;
+  color: #555;
   line-height: 1.6;
 }
 
@@ -315,12 +484,13 @@ body {
   justify-content: space-between;
   align-items: center;
   font-size: 10px;
-  color: #6A5A7A;
+  color: #555;
   padding: 3px 0;
+  font-family: 'Courier Prime', monospace;
 }
-.r-lucky-label { color: #A090B0; }
+.r-lucky-label { color: #999; font-size: 9px; }
 .r-lucky-value {
-  font-weight: 600;
+  font-weight: 700;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -333,87 +503,112 @@ body {
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-.r-footer { text-align: center; margin-top: 10px; }
+.r-footer { text-align: center; margin-top: 12px; }
 .r-stars {
   font-size: 8px;
-  color: #C8C0B8;
+  color: #CCC;
   letter-spacing: 2px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .r-barcode {
-  font-size: 8px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
   letter-spacing: -1px;
-  color: #3A3A3A;
+  color: #222;
   line-height: 1;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   word-break: break-all;
 }
 .r-footer-text {
+  font-family: 'Courier Prime', monospace;
   font-size: 9px;
-  color: #B0A0C0;
+  color: #AAA;
   letter-spacing: 1px;
 }
 
-/* 打印机身体 */
+/* ===== 打印机身体 ===== */
 .printer-body {
-  background: linear-gradient(180deg, #D8D4E0 0%, #E8E4F0 30%, #E0DEE8 100%);
-  border: 2px solid #C8C4D4;
-  border-top: none;
-  border-radius: 0 0 20px 20px;
-  width: 260px;
-  margin: 0 auto;
-  padding: 20px 20px 24px;
+  background: linear-gradient(180deg, #B8B8CA 0%, #C8C8D8 30%, #D0D0DC 70%, #C4C4D2 100%);
+  border-left: 2px solid #B0B0C0;
+  border-right: 2px solid #B0B0C0;
+  padding: 16px 18px 20px;
   position: relative;
-  box-shadow:
-    inset 0 -3px 6px rgba(0, 0, 0, 0.05),
-    0 4px 12px rgba(0, 0, 0, 0.1);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.03) 2px, rgba(255, 255, 255, 0.03) 4px);
 }
 
-/* 打印机贴纸装饰 */
-.printer-sticker {
+/* 打印机上的贴纸 */
+.body-sticker {
   position: absolute;
-  font-size: 14px;
-  opacity: 0.4;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 8px;
+  transform: rotate(-5deg);
 }
-.printer-sticker-1 { top: 8px; left: 16px; color: #FFB6C1; transform: rotate(-15deg); }
-.printer-sticker-2 { top: 6px; right: 18px; color: #FFB6C1; transform: rotate(10deg); }
-.printer-sticker-3 { bottom: 28px; right: 20px; color: #C0C0FF; font-size: 10px; }
 
-/* 打印按钮 */
+.body-sticker-1 {
+  top: 4px;
+  left: 10px;
+  background: #FFE0EE;
+  color: #FF6BAE;
+  border: 1px solid #FFB0D0;
+}
+
+.body-sticker-2 {
+  top: 6px;
+  right: 14px;
+  font-size: 14px;
+  color: #C0C0FF;
+  background: none;
+  border: none;
+  text-shadow: 0 0 6px rgba(192, 192, 255, 0.5);
+}
+
+/* ===== 打印按钮 ===== */
 .print-btn {
   display: block;
-  width: 140px;
-  margin: 8px auto 0;
-  padding: 12px 0;
+  width: 150px;
+  margin: 10px auto 0;
+  padding: 0;
   border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #FF6BAE, #FF9ED0);
-  color: #FFF;
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 3px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #E8E4F0, #D0CCD8);
   cursor: pointer;
   position: relative;
-  transition: transform 0.15s, box-shadow 0.15s;
   box-shadow:
-    0 4px 0 #D05A90,
-    0 6px 12px rgba(255, 107, 174, 0.3);
+    0 4px 0 #A8A4B8,
+    0 6px 10px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.print-btn-inner {
+  display: block;
+  padding: 10px 0;
+  font-family: 'Courier Prime', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5A5A6A;
+  letter-spacing: 3px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .print-btn:hover {
   transform: translateY(-1px);
   box-shadow:
-    0 5px 0 #D05A90,
-    0 8px 16px rgba(255, 107, 174, 0.4);
+    0 5px 0 #A8A4B8,
+    0 8px 14px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
 .print-btn:active,
 .print-btn.pressing {
   transform: translateY(3px);
   box-shadow:
-    0 1px 0 #D05A90,
-    0 2px 4px rgba(255, 107, 174, 0.3);
+    0 1px 0 #A8A4B8,
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
 .print-btn:disabled {
@@ -422,38 +617,33 @@ body {
   transform: none;
 }
 
-.print-btn-text {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+/* 底部 */
+.printer-bottom {
+  height: 10px;
+  background: linear-gradient(180deg, #C4C4D2, #BABAC8);
+  border: 2px solid #B0B0C0;
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.05);
 }
 
-/* 打印机底座 */
-.printer-base {
+/* 打印机阴影 */
+.printer-shadow {
   width: 240px;
-  height: 8px;
+  height: 16px;
   margin: 0 auto;
-  background: rgba(0, 0, 0, 0.06);
-  border-radius: 0 0 50% 50%;
-  filter: blur(4px);
-}
-
-/* ===== 底部文字 ===== */
-.footer-text {
-  font-size: 12px;
-  color: #C0B0D8;
-  letter-spacing: 3px;
-  margin-top: 30px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.12) 0%, transparent 70%);
 }
 
 /* ===== 响应式 ===== */
 @media (max-width: 420px) {
-  .container { padding: 30px 16px; }
-  .title { font-size: 24px; }
-  .printer-top, .paper-slot, .printer-body { width: 240px; }
-  .receipt-wrapper { width: 184px; }
+  .container { padding: 16px 12px; }
+  .printer { width: 260px; }
+  .receipt-wrapper { width: 195px; }
+  .deco { font-size: 0.85em; }
 }
 
 @media (max-height: 700px) {
-  .container { padding: 20px 16px; }
-  .subtitle { margin-bottom: 16px; }
-  .footer-text { margin-top: 16px; }
+  .container { padding: 10px; }
+  .bg-grass { height: 12vh; }
 }
