@@ -6,14 +6,338 @@
   <title>✦ Today's Fortune ✦</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;800;900&family=Bungee&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 蓝天背景 -->
-  <div class="bg-sky"></div>
 
-  <!-- 白云 -->
+  <!-- ============ SVG SPRITE LIBRARY (不可见，只用于 defs) ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- 四芒星 sparkle（带光晕） -->
+      <symbol id="sprk-4pt" viewBox="-50 -50 100 100">
+        <defs>
+          <radialGradient id="spk-glow-4pt" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
+            <stop offset="40%" stop-color="currentColor" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="0" cy="0" r="35" fill="url(#spk-glow-4pt)"/>
+        <path d="M 0,-45 Q 2,-2 45,0 Q 2,2 0,45 Q -2,2 -45,0 Q -2,-2 0,-45 Z" fill="currentColor"/>
+        <circle cx="0" cy="0" r="3" fill="#fff"/>
+      </symbol>
+
+      <!-- 六芒星 sparkle -->
+      <symbol id="sprk-6pt" viewBox="-50 -50 100 100">
+        <defs>
+          <radialGradient id="spk-glow-6pt" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
+            <stop offset="40%" stop-color="currentColor" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="0" cy="0" r="32" fill="url(#spk-glow-6pt)"/>
+        <path d="M 0,-40 L 8,-8 L 40,0 L 8,8 L 0,40 L -8,8 L -40,0 L -8,-8 Z" fill="currentColor"/>
+        <circle cx="0" cy="0" r="2.5" fill="#fff"/>
+      </symbol>
+
+      <!-- 钻石 sparkle -->
+      <symbol id="sprk-diamond" viewBox="-50 -50 100 100">
+        <defs>
+          <linearGradient id="spk-dg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="50%" stop-color="currentColor"/>
+            <stop offset="100%" stop-color="currentColor"/>
+          </linearGradient>
+        </defs>
+        <circle cx="0" cy="0" r="30" fill="currentColor" opacity="0.25"/>
+        <path d="M 0,-42 L 18,-12 L 0,28 L -18,-12 Z" fill="url(#spk-dg)"/>
+        <path d="M 0,-42 L 18,-12 L 0,-8 Z" fill="#fff" opacity="0.7"/>
+        <path d="M 0,-42 L -18,-12 L 0,-8 Z" fill="currentColor" opacity="0.5"/>
+      </symbol>
+
+      <!-- 像素爱心 (8-bit style) -->
+      <symbol id="px-heart" viewBox="0 0 16 16">
+        <rect x="2" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="0" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="0" width="2" height="2" fill="currentColor"/>
+        <rect x="8" y="0" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="8" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="14" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="8" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="14" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="8" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="8" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="8" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="12" width="2" height="2" fill="currentColor"/>
+        <rect x="8" y="12" width="2" height="2" fill="currentColor"/>
+      </symbol>
+
+      <!-- 像素音符 -->
+      <symbol id="px-note" viewBox="0 0 16 16">
+        <rect x="4" y="0" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="0" width="2" height="2" fill="currentColor"/>
+        <rect x="8" y="0" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="0" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="0" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="8" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="8" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="12" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="12" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="12" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="14" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="14" width="2" height="2" fill="currentColor"/>
+      </symbol>
+
+      <!-- 像素星 -->
+      <symbol id="px-star" viewBox="0 0 16 16">
+        <rect x="6" y="0" width="4" height="2" fill="currentColor"/>
+        <rect x="4" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="2" width="4" height="2" fill="currentColor"/>
+        <rect x="10" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="4" width="4" height="2" fill="currentColor"/>
+        <rect x="0" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="6" width="4" height="2" fill="currentColor"/>
+        <rect x="10" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="14" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="8" width="4" height="2" fill="currentColor"/>
+        <rect x="4" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="10" width="4" height="2" fill="currentColor"/>
+        <rect x="10" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="12" width="4" height="2" fill="currentColor"/>
+      </symbol>
+
+      <!-- 像素花 -->
+      <symbol id="px-flower" viewBox="0 0 16 16">
+        <rect x="6" y="0" width="4" height="2" fill="currentColor"/>
+        <rect x="2" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="2" width="4" height="2" fill="currentColor"/>
+        <rect x="10" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="4" width="4" height="2" fill="currentColor"/>
+        <rect x="10" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="14" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="6" width="4" height="2" fill="currentColor"/>
+        <rect x="10" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="8" width="4" height="2" fill="currentColor"/>
+        <rect x="6" y="10" width="4" height="2" fill="currentColor"/>
+        <rect x="6" y="12" width="4" height="2" fill="currentColor"/>
+        <rect x="4" y="14" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="14" width="4" height="2" fill="currentColor"/>
+        <rect x="10" y="14" width="2" height="2" fill="currentColor"/>
+      </symbol>
+
+      <!-- 像素笑脸 -->
+      <symbol id="px-smile" viewBox="0 0 16 16">
+        <rect x="2" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="0" width="8" height="2" fill="currentColor"/>
+        <rect x="12" y="2" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="14" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="14" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="14" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="12" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="12" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="12" width="2" height="2" fill="currentColor"/>
+        <rect x="12" y="12" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="14" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="14" width="2" height="2" fill="currentColor"/>
+        <rect x="8" y="14" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="14" width="2" height="2" fill="currentColor"/>
+      </symbol>
+
+      <!-- 像素盘/碟 -->
+      <symbol id="px-disc" viewBox="0 0 16 16">
+        <rect x="2" y="2" width="12" height="2" fill="currentColor"/>
+        <rect x="0" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="14" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="6" width="4" height="2" fill="currentColor"/>
+        <rect x="14" y="6" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="8" width="4" height="2" fill="currentColor"/>
+        <rect x="14" y="8" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="10" width="4" height="2" fill="currentColor"/>
+        <rect x="14" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="0" y="12" width="2" height="2" fill="currentColor"/>
+        <rect x="14" y="12" width="2" height="2" fill="currentColor"/>
+        <rect x="2" y="14" width="12" height="2" fill="currentColor"/>
+      </symbol>
+
+      <!-- 3D 心形挂件 -->
+      <symbol id="charm-heart" viewBox="-50 -50 100 100">
+        <defs>
+          <linearGradient id="ch-hg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFD8E8"/>
+            <stop offset="40%" stop-color="#FF8FB8"/>
+            <stop offset="100%" stop-color="#C04878"/>
+          </linearGradient>
+          <linearGradient id="ch-hg-hl" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="-10" cy="20" rx="3" ry="2" fill="#000" opacity="0.3"/>
+        <path d="M 0,30 C -20,15 -40,5 -40,-15 C -40,-30 -25,-35 -15,-25 C -5,-20 0,-12 0,-8 C 0,-12 5,-20 15,-25 C 25,-35 40,-30 40,-15 C 40,5 20,15 0,30 Z" fill="url(#ch-hg)" stroke="#A02860" stroke-width="1.5"/>
+        <ellipse cx="-15" cy="-15" rx="6" ry="8" fill="url(#ch-hg-hl)"/>
+        <circle cx="-10" cy="-18" r="2" fill="#fff" opacity="0.9"/>
+        <text x="0" y="6" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="6" fill="#fff" font-weight="700">LUCK</text>
+      </symbol>
+
+      <!-- 3D 星形挂件 -->
+      <symbol id="charm-star" viewBox="-50 -50 100 100">
+        <defs>
+          <linearGradient id="ch-sg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF0B8"/>
+            <stop offset="50%" stop-color="#FFD166"/>
+            <stop offset="100%" stop-color="#C08820"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="0" cy="25" rx="3" ry="2" fill="#000" opacity="0.3"/>
+        <path d="M 0,-35 L 9,-10 L 35,-8 L 14,5 L 22,30 L 0,16 L -22,30 L -14,5 L -35,-8 L -9,-10 Z" fill="url(#ch-sg)" stroke="#A06818" stroke-width="1.5"/>
+        <path d="M 0,-32 L 8,-10 L 30,-8 L 12,4 L 18,25 L 0,14 Z" fill="#fff" opacity="0.35"/>
+        <text x="0" y="4" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="6" fill="#fff" font-weight="700">2K</text>
+      </symbol>
+
+      <!-- 3D 球形挂件 -->
+      <symbol id="charm-orb" viewBox="-50 -50 100 100">
+        <defs>
+          <radialGradient id="ch-og" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#F0E8FF"/>
+            <stop offset="40%" stop-color="#C8A8FF"/>
+            <stop offset="100%" stop-color="#6848B0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="0" cy="28" rx="4" ry="2" fill="#000" opacity="0.3"/>
+        <circle cx="0" cy="0" r="28" fill="url(#ch-og)" stroke="#503888" stroke-width="1.5"/>
+        <ellipse cx="-10" cy="-12" rx="9" ry="12" fill="#fff" opacity="0.5"/>
+        <circle cx="-7" cy="-10" r="3" fill="#fff" opacity="0.95"/>
+      </symbol>
+
+      <!-- 3D 立方体挂件 -->
+      <symbol id="charm-cube" viewBox="-50 -50 100 100">
+        <defs>
+          <linearGradient id="ch-cg-top" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#88E0FF"/>
+            <stop offset="100%" stop-color="#48A8E0"/>
+          </linearGradient>
+          <linearGradient id="ch-cg-left" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#48A8E0"/>
+            <stop offset="100%" stop-color="#2068A0"/>
+          </linearGradient>
+          <linearGradient id="ch-cg-right" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2068A0"/>
+            <stop offset="100%" stop-color="#0A3860"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="0" cy="32" rx="6" ry="3" fill="#000" opacity="0.3"/>
+        <polygon points="-22,-22 0,-32 22,-22 0,-12" fill="url(#ch-cg-top)"/>
+        <polygon points="-22,-22 -22,8 0,18 0,-12" fill="url(#ch-cg-left)"/>
+        <polygon points="22,-22 22,8 0,18 0,-12" fill="url(#ch-cg-right)"/>
+      </symbol>
+
+      <!-- 3D 锥体 (cone) -->
+      <symbol id="charm-cone" viewBox="-50 -50 100 100">
+        <defs>
+          <linearGradient id="ch-cng-l" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFD0A0"/>
+            <stop offset="100%" stop-color="#E07840"/>
+          </linearGradient>
+          <linearGradient id="ch-cng-r" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E07840"/>
+            <stop offset="100%" stop-color="#A04010"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="0" cy="30" rx="5" ry="2" fill="#000" opacity="0.3"/>
+        <ellipse cx="0" cy="20" rx="20" ry="6" fill="#C04820"/>
+        <path d="M 0,-30 L -18,20 L 0,20 Z" fill="url(#ch-cng-l)"/>
+        <path d="M 0,-30 L 18,20 L 0,20 Z" fill="url(#ch-cng-r)"/>
+        <ellipse cx="-5" cy="-5" rx="3" ry="6" fill="#fff" opacity="0.45"/>
+      </symbol>
+
+      <!-- 镭射全息纸 -->
+      <linearGradient id="holo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FF6BB0"/>
+        <stop offset="20%" stop-color="#FFB8D8"/>
+        <stop offset="40%" stop-color="#C8A8FF"/>
+        <stop offset="60%" stop-color="#88B8FF"/>
+        <stop offset="80%" stop-color="#A8E0FF"/>
+        <stop offset="100%" stop-color="#FF8FC8"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ============ 背景层 ============ -->
+  <div class="bg-aurora"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-scanlines"></div>
+  <div class="bg-halftone"></div>
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <div class="blob blob-5"></div>
+  </div>
+
+  <!-- 糖果云朵 -->
   <div class="bg-clouds">
     <div class="cloud cloud-1"></div>
     <div class="cloud cloud-2"></div>
@@ -22,59 +346,176 @@
     <div class="cloud cloud-5"></div>
   </div>
 
-  <!-- 散落的3D彩色星星 -->
-  <div class="stars-layer" id="stars-layer"></div>
+  <!-- 大型 SVG sparkle 装饰 -->
+  <div class="sparkle-layer" id="sparkle-layer"></div>
 
-  <!-- 草地 -->
-  <div class="bg-grass"></div>
-  <div class="bg-grass-overlay"></div>
+  <!-- 像素图标装饰层 -->
+  <div class="pixel-icons" id="pixel-icons"></div>
 
-  <!-- 主容器 -->
+  <!-- Win98 窗口叠加 -->
+  <div class="win-windows" id="win-windows"></div>
+
+  <!-- 左侧胶片条 -->
+  <div class="film-strip">
+    <div class="film-track">
+      <span>✦ 01 ✦ OPENING</span>
+      <span>✦ 02 ✦ FORTUNE</span>
+      <span>✦ 03 ✦ LUCKY DAY</span>
+      <span>✦ 04 ✦ RECEIPT</span>
+      <span>✦ 05 ✦ HAVE FUN</span>
+      <span>✦ 06 ✦ LUCKY</span>
+      <span>✦ 07 ✦ CUTE</span>
+    </div>
+  </div>
+
+  <!-- 右侧粉色竖带 -->
+  <div class="side-band">
+    <span>↻ swipe → more</span>
+    <span>✦ 2000 ✦ 2K ✦</span>
+    <span>♡ cool girl</span>
+    <span>♡ lucky today</span>
+  </div>
+
+  <!-- ============ 主容器 ============ -->
   <div class="container">
     <div class="printer-scene">
+
+      <!-- 顶部 Y2K 大标题 -->
+      <header class="y2k-header">
+        <h1 class="y2k-title" data-text="FORTUNE">
+          <span class="title-r">F</span><span class="title-o">O</span><span class="title-r2">R</span><span class="title-t">T</span><span class="title-u">U</span><span class="title-n">N</span><span class="title-e">E</span>
+          <span class="title-sparkle">
+            <svg viewBox="-50 -50 100 100" class="hd-sparkle"><use href="#sprk-4pt" style="color:#FF6B9D"/></svg>
+          </span>
+        </h1>
+        <p class="y2k-subtitle">— today's lucky ticket —</p>
+        <div class="y2k-marquee">
+          <span>✦ PRINT YOUR LUCK ✦ HAVE A NICE DAY ✦ FORTUNE 2K ✦ CUTE GIRL ENERGY ✦</span>
+        </div>
+      </header>
+
+      <!-- 顶部挂件（SVG 3D） -->
+      <div class="charms" id="charms"></div>
+
+      <!-- 顶部 3D 浮动对象 -->
+      <div class="float-objects-top" id="float-top"></div>
 
       <!-- 打印机 -->
       <div class="printer" id="printer">
         <!-- 顶部边缘 -->
-        <div class="p-top-edge"></div>
+        <div class="p-top-edge">
+          <div class="p-top-shine"></div>
+          <div class="p-top-bolts">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
 
         <!-- 头部：LCD 屏幕 -->
         <div class="p-head">
+          <div class="p-head-bolts">
+            <span></span><span></span>
+          </div>
           <div class="lcd-outer">
             <div class="lcd-inner">
+              <div class="lcd-crt"></div>
               <span class="lcd-text" id="lcd-text">{ FORTUNE }</span>
             </div>
+            <div class="lcd-led"></div>
           </div>
-          <div class="p-brand">FORTUNE·2K</div>
+          <div class="p-brand">
+            <span class="brand-main">FORTUNE·2K</span>
+            <span class="brand-sub">— Y2K ed. 2000-2025 —</span>
+          </div>
         </div>
 
         <!-- 中部：贴纸装饰区 -->
         <div class="p-middle">
-          <div class="p-sticker s-pink" style="left:8px; top:8px; transform:rotate(-8deg);">COOL GIRL<br>FORTUNE</div>
-          <div class="p-sticker s-stamp" style="left:50%; top:50%; transform:translate(-50%,-50%) rotate(5deg);">lucky ★<br>girl</div>
-          <div class="p-sticker s-blue" style="right:8px; top:12px; transform:rotate(6deg);">i'm literally<br>just a girl ♡</div>
+          <div class="p-sticker s-pink" style="left:6px; top:8px; transform:rotate(-12deg);">
+            <span class="sticker-title">COOL GIRL</span>
+            <span class="sticker-sub">FORTUNE</span>
+          </div>
+          <div class="p-sticker s-stamp" style="left:50%; top:50%; transform:translate(-50%,-50%) rotate(-4deg);">
+            <span>lucky</span>
+            <span class="stamp-star">
+              <svg viewBox="-50 -50 100 100" class="stamp-svg-spark"><use href="#sprk-4pt" style="color:#FF6B9D"/></svg>
+            </span>
+            <span>girl</span>
+          </div>
+          <div class="p-sticker s-blue" style="right:6px; top:10px; transform:rotate(10deg);">
+            <span class="sticker-title">i'm literally</span>
+            <span class="sticker-sub">just a girl ♡</span>
+          </div>
+          <div class="micro-sparkle ms-1">
+            <svg viewBox="-50 -50 100 100"><use href="#sprk-4pt" style="color:#FFE680"/></svg>
+          </div>
+          <div class="micro-sparkle ms-2">
+            <svg viewBox="-50 -50 100 100"><use href="#sprk-4pt" style="color:#FFB8D8"/></svg>
+          </div>
+          <div class="micro-sparkle ms-3">
+            <svg viewBox="-50 -50 100 100"><use href="#sprk-4pt" style="color:#B8D8FF"/></svg>
+          </div>
         </div>
 
         <!-- 底部：出纸口 -->
         <div class="p-bottom">
-          <div class="p-slot"></div>
+          <div class="p-slot">
+            <div class="p-slot-glow"></div>
+          </div>
         </div>
 
         <!-- 底部奶油色边 -->
-        <div class="p-base-edge"></div>
+        <div class="p-base-edge">
+          <div class="p-base-shine"></div>
+          <div class="p-base-bolts">
+            <span></span><span></span>
+          </div>
+        </div>
       </div>
 
       <!-- 点击提示 -->
-      <div class="tap-hint" id="tap-hint">tap to print ✦</div>
+      <div class="tap-hint" id="tap-hint">
+        <span class="hint-blink">▶</span> tap to print <span class="hint-blink">◀</span>
+      </div>
 
       <!-- 小票 -->
       <div class="receipt-area" id="receipt-area">
         <div class="receipt">
+          <div class="receipt-holo"></div>
           <div class="receipt-content" id="receipt-content"></div>
           <div class="receipt-tear"></div>
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <!-- Win98 风格任务栏 -->
+  <div class="taskbar">
+    <div class="start-button">
+      <span class="start-flag">
+        <svg viewBox="-50 -50 100 100" class="start-svg-spark"><use href="#sprk-4pt" style="color:#FFE680"/></svg>
+      </span>
+      <span class="start-text">START</span>
+    </div>
+    <div class="taskbar-items">
+      <div class="task-item active">
+        <svg viewBox="0 0 16 16" class="task-icon"><use href="#px-smile" style="color:#FF6B9D"/></svg>
+        FORTUNE·EXE
+      </div>
+      <div class="task-item">
+        <svg viewBox="0 0 16 16" class="task-icon"><use href="#px-disc" style="color:#C8A8FF"/></svg>
+        AUDIO
+      </div>
+      <div class="task-item">
+        <svg viewBox="0 0 16 16" class="task-icon"><use href="#px-note" style="color:#88B8FF"/></svg>
+        PLAYER
+      </div>
+    </div>
+    <div class="system-tray">
+      <span class="tray-icon">🔊</span>
+      <span class="tray-icon">📶</span>
+      <span class="tray-icon">🔋</span>
+      <span class="clock" id="clock">12:00</span>
     </div>
   </div>
 
