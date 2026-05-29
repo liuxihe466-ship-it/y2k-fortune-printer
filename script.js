@@ -451,12 +451,41 @@
   }
 
   // ====================== 启动 ======================
+  function alignReceiptToSlot() {
+    const printerEl = document.getElementById('printer');
+    const area = document.getElementById('receipt-area');
+    if (!printerEl || !area) return;
+    const slot = printerEl.querySelector('.p-slot');
+    if (!slot) return;
+
+    const scene = printerEl.closest('.printer-scene');
+    if (!scene) return;
+
+    // 用 getBoundingClientRect 算实际像素位置（最稳）
+    const sceneRect = scene.getBoundingClientRect();
+    const printerRect = printerEl.getBoundingClientRect();
+    const slotRect = slot.getBoundingClientRect();
+
+    // slot 底部相对 .printer-scene 顶部的 Y
+    // 让纸张顶部上移 5px，钻入出纸口内部，模拟纸张从缝隙吐出来
+    const slotBottomY = slotRect.bottom - sceneRect.top - 5;
+    area.style.top = slotBottomY + 'px';
+
+    // receipt 水平中心对齐 printer 水平中心（不是 scene 中心——scene 会被 header 拉宽）
+    const receiptW = area.offsetWidth || 250;
+    const printerCenterRelScene = (printerRect.left - sceneRect.left) + printerRect.width / 2;
+    const receiptLeft = printerCenterRelScene - receiptW / 2;
+    area.style.left = Math.round(receiptLeft) + 'px';
+  }
+
   function init() {
     spawnSparkles();
     spawnPixelIcons();
     spawnWinWindows();
     spawnFloatingObjects();
     startClock();
+    alignReceiptToSlot();
+    window.addEventListener('resize', alignReceiptToSlot);
     document.getElementById('printer')?.addEventListener('click', startPrint);
   }
 

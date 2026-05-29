@@ -28,8 +28,19 @@ body {
 /* 噪点颗粒（高清 SVG noise） */
 .bg-noise {
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  opacity: 0.45; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.4; mix-blend-mode: hard-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+}
+
+/* 彩色噪点（深紫/深蓝混合，替代灰黑灰尘感） */
+.bg-noise-color {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  opacity: 0.35; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(60, 30, 90, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 70% 80%, rgba(40, 50, 110, 0.35) 0%, transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(110, 50, 90, 0.25) 0%, transparent 60%);
+  filter: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E#n");
 }
 
 /* CRT 扫描线 */
@@ -759,15 +770,25 @@ body {
 
 /* ========== 小票（镭射全息） ========== */
 .receipt-area {
+  position: absolute;
+  left: 0; /* JS 在 init 时设成 printer 中心 - receipt.width/2 */
+  top: 0;  /* JS 在 init 时设成 .p-slot 底部 */
   width: 250px;
-  margin: 0 auto;
+  margin: 0;
   max-height: 0;
   overflow: hidden;
-  transition: max-height 1.8s cubic-bezier(0.22, 0.61, 0.36, 1);
-  position: relative;
-  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    max-height 1.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.5s ease-out 0.2s;
+  z-index: 12;
 }
-.receipt-area.printed { max-height: 750px; }
+.receipt-area.printed {
+  max-height: 750px;
+  opacity: 1;
+  pointer-events: auto;
+}
 
 .receipt {
   background: #FFFDF6;
@@ -776,7 +797,10 @@ body {
   box-shadow:
     2px 4px 14px rgba(150,100,200,0.3),
     0 0 0 2px rgba(255,200,220,0.4),
-    0 0 30px rgba(200,168,255,0.3);
+    0 0 30px rgba(200,168,255,0.3),
+    /* 顶部接缝阴影：模拟纸张从出纸口"吐"出来的效果 */
+    inset 0 6px 8px -4px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(0,0,0,0.2);
   position: relative;
 }
 .receipt-holo {
@@ -792,6 +816,16 @@ body {
   z-index: 1;
   mix-blend-mode: multiply;
   opacity: 0.7;
+}
+/* 纸张顶部接缝阴影：模拟从出纸口"吐"出来的效果 */
+.receipt-seam {
+  position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: linear-gradient(180deg,
+    rgba(20, 10, 30, 0.55) 0%,
+    rgba(20, 10, 30, 0.25) 50%,
+    transparent 100%);
+  pointer-events: none;
+  z-index: 2;
 }
 .receipt-content {
   padding: 22px 20px;
